@@ -153,6 +153,7 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -163,9 +164,10 @@ body {
   letter-spacing: var(--ts-body);
   color: var(--color-text);
   background-color: var(--color-bg);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
 }
 
 /* ============================================================================
@@ -312,6 +314,11 @@ a:hover {
   opacity: 0.7;
 }
 
+a, button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
 button {
   font-family: inherit;
   cursor: pointer;
@@ -372,48 +379,61 @@ button {
 
 @media (max-width: 768px) {
   body {
-    font-size: clamp(0.9rem, 1vw, 1rem);
-    line-height: 1.5;
+    font-size: clamp(0.92rem, 2.5vw, 1rem);
+    line-height: 1.55;
   }
 
   h1, .hero-title {
-    font-size: clamp(3rem, 8vw, 7rem);
+    font-size: clamp(2.8rem, 11vw, 5.5rem);
+    letter-spacing: -0.05em;
+  }
+
+  .page-title {
+    font-size: clamp(2.35rem, 10vw, 4rem);
+    letter-spacing: -0.04em;
+    line-height: 0.9;
   }
 
   h2 {
-    font-size: clamp(1.5rem, 4vw, 3rem);
+    font-size: clamp(1.5rem, 5vw, 3rem);
   }
 
   h3 {
-    font-size: clamp(1rem, 2.5vw, 2rem);
+    font-size: clamp(1.1rem, 3.5vw, 2rem);
   }
 
   .nav-item {
-    font-size: clamp(1.5rem, 4vw, 4rem);
+    font-size: clamp(1.25rem, 4vw, 3rem);
   }
 
   .label {
-    font-size: clamp(0.6rem, 0.75vw, 0.75rem);
+    font-size: clamp(0.68rem, 2.4vw, 0.8rem);
   }
 }
 
 @media (max-width: 480px) {
   body {
-    font-size: 0.9rem;
-    line-height: 1.4;
+    font-size: 0.92rem;
+    line-height: 1.5;
   }
 
   h1, .hero-title {
-    font-size: clamp(2rem, 6vw, 4rem);
-    letter-spacing: -0.06em;
+    font-size: clamp(2.35rem, 11vw, 3.8rem);
+    letter-spacing: -0.04em;
+  }
+
+  .page-title {
+    font-size: clamp(1.95rem, 9.8vw, 2.8rem);
+    letter-spacing: -0.03em;
+    line-height: 0.92;
   }
 
   h2 {
-    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-size: clamp(1.25rem, 5vw, 2rem);
   }
 
   .nav-item {
-    font-size: clamp(1rem, 3vw, 2.5rem);
+    font-size: clamp(1rem, 3.5vw, 2rem);
   }
 }
 

@@ -81,8 +81,8 @@ const cards = [
 const Keepers: React.FC = () => {
   return (
     <section id="highlights" data-theme="light" className="bg-white text-black w-full">
-      <div className="py-24 px-6 md:px-16 max-w-[1400px] mx-auto relative">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+      <div className="py-16 lg:py-24 px-5 sm:px-8 md:px-16 max-w-[1400px] mx-auto relative">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 lg:mb-16 gap-4">
           <div>
             <div className="label text-black/60 mb-3">// KEY MILESTONES</div>
             <h2 className="page-title">
@@ -95,7 +95,7 @@ const Keepers: React.FC = () => {
           </p>
         </div>
 
-        <div className="relative min-h-[1080px] w-full hidden lg:block">
+        <div className="relative min-h-[1020px] w-full hidden lg:block">
           {cards.map((card, idx) => (
             <a
               key={idx}
@@ -135,14 +135,14 @@ const Keepers: React.FC = () => {
         </div>
 
         {/* Mobile / Tablet Fallback Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:hidden">
           {cards.map((card, idx) => (
             <a
               key={idx}
               href={card.href}
               target={card.external ? '_blank' : undefined}
               rel={card.external ? 'noopener noreferrer' : undefined}
-              className="w-full min-h-[300px] relative bg-[#08060E] text-white border border-black/15 overflow-hidden shadow-lg p-6 flex flex-col justify-between group"
+              className="w-full min-h-[260px] sm:min-h-[300px] relative bg-[#08060E] text-white border border-black/15 overflow-hidden shadow-lg p-5 sm:p-6 flex flex-col justify-between group"
             >
               <img
                 src={card.image}
@@ -150,9 +150,9 @@ const Keepers: React.FC = () => {
                 loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/25 to-black/90" />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/30 to-black/90" />
 
-              <div className="relative z-10 flex items-center justify-between gap-2">
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#0bff60]"></div>
                   <span className="label text-white/95">

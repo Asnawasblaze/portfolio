@@ -195,18 +195,18 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onOpenCv }) => {
 
       <aside
         ref={sidebarRef}
-        className="fixed left-0 top-0 bottom-0 w-full max-w-[700px] bg-black z-[999] text-white transform -translate-x-full hidden flex-row border-r border-[#1c1c1c]"
+        className="fixed left-0 top-0 h-[100dvh] w-full max-w-[700px] bg-black z-[999] text-white transform -translate-x-full hidden flex-row border-r border-[#1c1c1c]"
       >
-        <div className="flex-1 flex flex-col justify-between h-full overflow-y-auto no-scrollbar">
+        <div className="flex-1 flex flex-col justify-between h-full overflow-y-auto no-scrollbar pb-[env(safe-area-inset-bottom)]">
           {/* DISCOVER SECTION */}
-          <div className="flex border-b border-[#1c1c1c] pt-20 pb-8 px-6 md:px-8 flex-1 min-h-0">
-            <div className="w-[90px] md:w-[120px] shrink-0 font-mono text-[10px] tracking-[0.2em] text-zinc-400 flex items-start pt-[14px]">
+          <div className="flex flex-col sm:flex-row border-b border-[#1c1c1c] pt-[max(3.5rem,env(safe-area-inset-top))] sm:pt-20 pb-6 sm:pb-8 px-5 sm:px-8 flex-1 min-h-0 gap-3 sm:gap-0">
+            <div className="sm:w-[120px] shrink-0 font-mono text-[10px] tracking-[0.2em] text-zinc-400 flex items-start sm:pt-[14px]">
               <span className="inline-block w-1.5 h-1.5 bg-zinc-400 mr-2 mt-[3px]"></span>
               <ScrambleText text="DISCOVER" />
             </div>
 
             <div className="flex-1 flex flex-col justify-start pt-1">
-              <ul className="flex flex-col gap-1.5">
+              <ul className="flex flex-col gap-1 sm:gap-1.5">
                 {menuItems.map((item, idx) => {
                   const isHighlighted =
                     hoveredIdx !== null ? hoveredIdx === idx : activeSection === item.section;
@@ -221,7 +221,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onOpenCv }) => {
                           onClick={() => handleLinkClick(item.section)}
                           className={`group relative text-left transition-all duration-150 select-none ${
                             isHighlighted
-                              ? 'bg-[#CCFF00] text-black pl-4 pr-6 py-1 font-black'
+                              ? 'bg-[#CCFF00] text-black pl-3 sm:pl-4 pr-5 sm:pr-6 py-1 font-black'
                               : 'text-white hover:text-[#CCFF00] font-bold py-1'
                           }`}
                           style={
@@ -233,7 +233,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onOpenCv }) => {
                               : undefined
                           }
                         >
-                          <span className="text-[2.4rem] sm:text-[3.1rem] md:text-[3.7rem] leading-[0.88] tracking-tighter uppercase font-display font-black block !bg-transparent !text-inherit">
+                          <span className="text-[1.95rem] sm:text-[3.1rem] md:text-[3.7rem] leading-[0.9] tracking-tighter uppercase font-display font-black block !bg-transparent !text-inherit">
                             <ScrambleText text={item.label} className="!bg-transparent !text-inherit" />
                           </span>
                         </button>
@@ -253,20 +253,20 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onOpenCv }) => {
           </div>
 
           {/* CONNECT SECTION */}
-          <div className="flex border-b border-[#1c1c1c] py-6 px-6 md:px-8 shrink-0">
-            <div className="w-[90px] md:w-[120px] shrink-0 font-mono text-[10px] tracking-[0.2em] text-zinc-400 flex items-start pt-1">
+          <div className="flex flex-col sm:flex-row border-b border-[#1c1c1c] py-5 sm:py-6 px-5 sm:px-8 shrink-0 gap-3 sm:gap-0">
+            <div className="sm:w-[120px] shrink-0 font-mono text-[10px] tracking-[0.2em] text-zinc-400 flex items-start sm:pt-1">
               <span className="inline-block w-1.5 h-1.5 bg-zinc-400 mr-2 mt-[3px]"></span>
               <ScrambleText text="CONNECT" />
             </div>
 
-            <div className="flex-1 flex flex-col gap-2">
+            <div className="flex-1 flex flex-wrap sm:flex-col gap-x-5 gap-y-2.5 sm:gap-2">
               {connectLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
                   target={link.external ? '_blank' : undefined}
                   rel={link.external ? 'noopener noreferrer' : undefined}
-                  className="font-mono text-xs font-bold tracking-widest text-zinc-300 hover:text-[#CCFF00] transition-colors w-fit"
+                  className="font-mono text-xs font-bold tracking-widest text-zinc-300 hover:text-[#CCFF00] transition-colors w-fit py-0.5"
                 >
                   <ScrambleText text={link.label} className="!bg-transparent !text-inherit" />
                 </a>
@@ -277,7 +277,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onOpenCv }) => {
                   onClose();
                   onOpenCv();
                 }}
-                className="font-mono text-xs font-bold tracking-widest text-[#CCFF00] hover:underline text-left w-fit mt-1"
+                className="font-mono text-xs font-bold tracking-widest text-[#CCFF00] hover:underline text-left w-fit mt-0.5 sm:mt-1 py-0.5"
               >
                 <ScrambleText text="VIEW / DOWNLOAD CV ↗" className="!bg-transparent !text-inherit" />
               </button>
@@ -285,8 +285,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onOpenCv }) => {
           </div>
 
           {/* PLAYLIST SECTION */}
-          <div className="flex border-b border-[#1c1c1c] py-6 px-6 md:px-8 shrink-0">
-            <div className="w-[90px] md:w-[120px] shrink-0 font-mono text-[10px] tracking-[0.2em] text-zinc-400 flex items-start pt-1.5">
+          <div className="flex items-center sm:items-start border-b border-[#1c1c1c] py-5 sm:py-6 px-5 sm:px-8 shrink-0">
+            <div className="w-[95px] sm:w-[120px] shrink-0 font-mono text-[10px] tracking-[0.2em] text-zinc-400 flex items-start sm:pt-1.5">
               <span className="inline-block w-1.5 h-1.5 bg-zinc-400 mr-2 mt-[3px]"></span>
               <ScrambleText text="PLAYLIST" />
             </div>
@@ -295,7 +295,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onOpenCv }) => {
               <button
                 type="button"
                 onClick={prevTrack}
-                className="text-zinc-300 hover:text-[#CCFF00] transition-colors p-1"
+                className="text-zinc-300 hover:text-[#CCFF00] transition-colors p-2"
                 title="Previous Track"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -306,7 +306,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onOpenCv }) => {
               <button
                 type="button"
                 onClick={togglePlay}
-                className="text-zinc-300 hover:text-[#CCFF00] transition-colors p-1"
+                className="text-zinc-300 hover:text-[#CCFF00] transition-colors p-2"
                 title={isPlaying ? 'Pause' : 'Play'}
               >
                 {isPlaying ? (
@@ -323,7 +323,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onOpenCv }) => {
               <button
                 type="button"
                 onClick={nextTrack}
-                className="text-zinc-300 hover:text-[#CCFF00] transition-colors p-1"
+                className="text-zinc-300 hover:text-[#CCFF00] transition-colors p-2"
                 title="Next Track"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -334,19 +334,19 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, onOpenCv }) => {
           </div>
 
           {/* FOOTER SECTION */}
-          <div className="flex py-5 px-6 md:px-8 shrink-0 items-center">
-            <div className="w-[90px] md:w-[120px] shrink-0 font-mono text-[10px] tracking-wider text-zinc-400">
+          <div className="flex py-4 sm:py-5 px-5 sm:px-8 shrink-0 items-center justify-between sm:justify-start">
+            <div className="sm:w-[120px] shrink-0 font-mono text-[10px] tracking-wider text-zinc-400">
               <ScrambleText text="TRICHY · IN" />
             </div>
 
-            <div className="flex-1 font-mono text-[10px] text-zinc-500">
+            <div className="sm:flex-1 font-mono text-[10px] text-zinc-500">
               <ScrambleText text="ASNAWAS A © 2026" />
             </div>
           </div>
         </div>
 
         {/* Thin Right Strip */}
-        <div className="w-[60px] shrink-0 border-l border-[#1c1c1c] flex flex-col items-center justify-between h-full relative bg-black">
+        <div className="w-[50px] sm:w-[60px] shrink-0 border-l border-[#1c1c1c] flex flex-col items-center justify-between h-full relative bg-black">
           <div className="w-full h-[60px] border-b border-[#1c1c1c] flex items-center justify-center">
             <button
               type="button"

@@ -38,24 +38,24 @@ const App: React.FC = () => {
         <WhoIsHe />
 
         {/* SUMMARY & EDUCATION */}
-        <section id="story" data-theme="light" className="bg-white text-black py-28 px-6 md:px-16">
+        <section id="story" data-theme="light" className="bg-white text-black py-16 md:py-28 px-5 sm:px-8 md:px-16">
           <div className="max-w-[1400px] mx-auto">
             <div className="label text-black/60 mb-3">// PROFESSIONAL SUMMARY</div>
-            <h2 className="page-title mb-10">
+            <h2 className="page-title mb-8 md:mb-10">
               <ScrambleText text="SUMMARY" />
             </h2>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               <div className="lg:col-span-7">
-                <p className="text-xl md:text-2xl leading-relaxed font-normal text-black/90">
+                <p className="text-lg sm:text-xl md:text-2xl leading-relaxed font-normal text-black/90">
                   {RESUME_PROFILE.summary}
                 </p>
 
-                <div className="mt-10 flex flex-wrap gap-3">
+                <div className="mt-8 md:mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={() => setCvModalOpen(true)}
-                    className="px-6 py-3 bg-black text-white font-mono text-xs tracking-widest uppercase hover:bg-[#CCFF00] hover:text-black transition-colors"
+                    className="px-5 sm:px-6 py-3.5 sm:py-3 bg-black text-white font-mono text-xs tracking-widest uppercase hover:bg-[#CCFF00] hover:text-black transition-colors text-center"
                   >
                     VIEW / PRINT RESUME ↗
                   </button>
@@ -63,24 +63,24 @@ const App: React.FC = () => {
                     href={RESUME_PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-6 py-3 border border-black text-black font-mono text-xs tracking-widest uppercase hover:bg-black hover:text-white transition-colors"
+                    className="px-5 sm:px-6 py-3.5 sm:py-3 border border-black text-black font-mono text-xs tracking-widest uppercase hover:bg-black hover:text-white transition-colors text-center"
                   >
                     LINKEDIN ↗
                   </a>
                   <a
                     href={`mailto:${RESUME_PROFILE.email}`}
-                    className="px-6 py-3 border border-black/30 text-black font-mono text-xs tracking-widest uppercase hover:border-black transition-colors"
+                    className="px-5 sm:px-6 py-3.5 sm:py-3 border border-black/30 text-black font-mono text-xs tracking-wider uppercase hover:border-black transition-colors text-center break-all"
                   >
                     {RESUME_PROFILE.email}
                   </a>
                 </div>
               </div>
 
-              <div className="lg:col-span-5 border border-black/15 bg-[#ecebe7]/50 p-6 md:p-8 space-y-6">
+              <div className="lg:col-span-5 border border-black/15 bg-[#ecebe7]/50 p-5 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
                 <div className="label text-black/60">// EDUCATION</div>
                 {EDUCATION.map((edu) => (
                   <div key={edu.id} className="pb-5 border-b border-black/10 last:border-b-0 last:pb-0">
-                    <div className="flex items-center justify-between gap-2 mb-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                       <span className="font-mono text-xs font-bold uppercase tracking-wider text-black">
                         {edu.institution}
                       </span>
@@ -110,10 +110,10 @@ const App: React.FC = () => {
         <section
           id="leadership"
           data-theme="light"
-          className="bg-white text-black py-28 px-6 md:px-16"
+          className="bg-white text-black py-16 md:py-28 px-5 sm:px-8 md:px-16"
         >
           <div className="max-w-[1400px] mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-14 gap-4">
               <div>
                 <div className="label text-black/60 mb-3">// LEADERSHIP &amp; FREELANCE</div>
                 <h2 className="page-title">
@@ -126,11 +126,11 @@ const App: React.FC = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
               {LEADERSHIP_ITEMS.map((item) => (
                 <article
                   key={item.id}
-                  className="border border-black/15 bg-[#ecebe7]/40 p-7 md:p-8 flex flex-col justify-between hover:border-black transition-colors"
+                  className="border border-black/15 bg-[#ecebe7]/40 p-5 sm:p-7 md:p-8 flex flex-col justify-between hover:border-black transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">

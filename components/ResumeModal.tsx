@@ -94,30 +94,30 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-[1100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 md:p-8 print:p-0 print:bg-white print:static"
+      className="fixed inset-0 z-[1100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 md:p-8 print:p-0 print:bg-white print:static"
       onClick={onClose}
     >
       <div
-        className="bg-white text-black w-full max-w-[900px] max-h-[90vh] overflow-y-auto rounded-lg shadow-2xl border border-black/15 print:max-h-none print:shadow-none print:border-none print:rounded-none"
+        className="bg-white text-black w-full max-w-[900px] max-h-[92dvh] overflow-y-auto rounded-lg shadow-2xl border border-black/15 print:max-h-none print:shadow-none print:border-none print:rounded-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Action Bar (hidden when printing) */}
-        <div className="sticky top-0 z-10 bg-[#08060E] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 print:hidden">
-          <div className="font-mono text-xs tracking-widest uppercase text-[#CCFF00]">
+        <div className="sticky top-0 z-10 bg-[#08060E] text-white px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-white/10 print:hidden">
+          <div className="font-mono text-[11px] sm:text-xs tracking-widest uppercase text-[#CCFF00]">
             RESUME // {RESUME_PROFILE.name}
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={handlePrint}
-              className="px-4 py-2 bg-[#CCFF00] text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-white transition-colors"
+              className="px-3 sm:px-4 py-2 bg-[#CCFF00] text-black font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider hover:bg-white transition-colors"
             >
               Print / Save PDF
             </button>
             <button
               type="button"
               onClick={handleDownloadTxt}
-              className="px-4 py-2 border border-white/30 text-white font-mono text-xs uppercase tracking-wider hover:bg-white hover:text-black transition-colors"
+              className="px-3 sm:px-4 py-2 border border-white/30 text-white font-mono text-[11px] sm:text-xs uppercase tracking-wider hover:bg-white hover:text-black transition-colors"
             >
               Download .TXT
             </button>
@@ -133,12 +133,12 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Printable ATS Resume Body */}
-        <div id="printable-cv" className="p-8 md:p-12 font-sans text-black space-y-6">
+        <div id="printable-cv" className="p-5 sm:p-8 md:p-12 font-sans text-black space-y-5 sm:space-y-6">
           <header className="text-center border-b border-black pb-4">
-            <h2 className="text-3xl font-extrabold tracking-tight uppercase text-black font-display">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight uppercase text-black font-display">
               {RESUME_PROFILE.name}
             </h2>
-            <p className="text-xs md:text-sm text-black/80 mt-2">
+            <p className="text-xs md:text-sm text-black/80 mt-2 break-words">
               {RESUME_PROFILE.location} | {RESUME_PROFILE.phone} |{' '}
               <a
                 href={RESUME_PROFILE.linkedinUrl}
