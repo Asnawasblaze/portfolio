@@ -88,8 +88,9 @@ const Hero: React.FC = () => {
         ref={titleRef}
         className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none px-4"
       >
-        <h1 className="hero-title text-center whitespace-nowrap text-black uppercase">
-          {RESUME_PROFILE.name}
+        <h1 className="hero-title text-center text-black uppercase flex flex-col items-center leading-[0.86]">
+          <span>ASNAWAS</span>
+          <span>PORTFOLIO</span>
         </h1>
       </div>
 
