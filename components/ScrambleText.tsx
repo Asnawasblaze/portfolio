@@ -34,6 +34,10 @@ const ScrambleText: React.FC<ScrambleTextProps> = ({
 
     hasAutoPlayed.current = true;
     startScramble();
+
+    return () => {
+      hasAutoPlayed.current = false;
+    };
   }, [autoPlay, startScramble]);
 
   if (variant === 'decrypt-mask') {

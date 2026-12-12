@@ -4,71 +4,91 @@ import BatAnimation from './BatAnimation';
 
 interface HeaderProps {
   onMenuClick: () => void;
+  onOpenCv: () => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
-  const [isDark, setIsDark] = useState(true);
+const NAV_ITEMS = [
+  { label: 'SUMMARY', href: '#story' },
+  { label: 'EXPERIENCE', href: '#career' },
+  { label: 'PROJECTS', href: '#protocol' },
+  { label: 'SKILLS', href: '#journal' },
+  { label: 'CERTIFICATES', href: '#certifications' },
+];
+
+const Header: React.FC<HeaderProps> = ({ onMenuClick, onOpenCv }) => {
+  const [isDarkBg, setIsDarkBg] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Determine if we are in a light or dark section
-      // Simplification: Dark if scroll < 100vh (hero) or in specific dark sections
-      // For real implementation, intersection observer is better, but scroll position is faster for this demo
-      const heroHeight = window.innerHeight;
-      const scrollY = window.scrollY;
+    const updateThemeFromScroll = () => {
+      const probeY = 48;
+      const sections = document.querySelectorAll<HTMLElement>('section[data-theme]');
+      let matchedTheme: string | null = null;
 
-      // Assuming alternating sections. 
-      // Hero: Dark
-      // Story: Light
-      // Protocol: Dark
-      // Journal: Light
-      // Media: Dark
-      // Gallery: Light
-      // About: Dark
-      // Careers: Light
+      sections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          matchedTheme = sec.dataset.theme ?? null;
+        }
+      });
 
-      // Rough estimation based on vh
-      const vh = window.innerHeight;
-      const sectionIndex = Math.floor((scrollY + 100) / vh);
-
-      if (sectionIndex === 0 || sectionIndex === 1) {
-        setIsDark(false);
-      } else {
-        setIsDark(sectionIndex % 2 === 0);
+      if (matchedTheme) {
+        setIsDarkBg(matchedTheme === 'dark');
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    updateThemeFromScroll();
+    window.addEventListener('scroll', updateThemeFromScroll, { passive: true });
+    window.addEventListener('resize', updateThemeFromScroll);
+    return () => {
+      window.removeEventListener('scroll', updateThemeFromScroll);
+      window.removeEventListener('resize', updateThemeFromScroll);
+    };
   }, []);
 
-  const textColorClass = isDark ? 'text-white' : 'text-black';
-  const borderColorClass = isDark ? 'border-white' : 'border-black';
+  const textColorClass = isDarkBg ? 'text-white' : 'text-black';
+  const btnClasses = isDarkBg
+    ? 'bg-white text-black hover:bg-[#CCFF00] hover:text-black'
+    : 'bg-black text-white hover:bg-[#CCFF00] hover:text-black';
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 px-12 py-6 flex justify-between items-center transition-colors duration-300 bg-transparent mix-blend-difference`}>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 px-6 md:px-12 py-5 flex justify-between items-center transition-colors duration-300 backdrop-blur-md ${
+        isDarkBg ? 'bg-black/45 border-b border-white/10' : 'bg-[#ecebe7]/55 border-b border-black/10'
+      }`}
+    >
       <div className="flex-1 flex items-center">
-        <BatAnimation />
+        <a href="#hero" aria-label="Scroll to top" className="inline-flex items-center">
+          <BatAnimation />
+        </a>
       </div>
 
-      <div className="flex-1 flex justify-center">
-        <nav>
-          <ul className={`flex gap-10 list-none text-xs tracking-wider nav-item ${textColorClass}`}>
-            <li><a href="#project"><ScrambleText text="IDEAS" variant="decrypt-mask" autoPlay /></a></li>
-            <li><a href="#keep"><ScrambleText text="PROJECTS" variant="decrypt-mask" autoPlay /></a></li>
-            <li><a href="#factions"><ScrambleText text="CERTIFICATES" variant="decrypt-mask" autoPlay /></a></li>
-            <li><a href="#game"><ScrambleText text="BOARED ?" variant="decrypt-mask" autoPlay /></a></li>
+      <div className="hidden lg:flex flex-1 justify-center">
+        <nav aria-label="Primary navigation">
+          <ul className={`flex gap-8 list-none text-xs tracking-wider nav-item ${textColorClass}`}>
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href}>
+                <a href={item.href}>
+                  <ScrambleText text={item.label} variant="decrypt-mask" autoPlay />
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>
 
-      <div className="flex-1 flex justify-end items-center gap-4">
-        <button className={`bg-white text-black px-5 py-2 text-sm font-medium hover:bg-gray-200 transition-colors`}>
+      <div className="flex-1 flex justify-end items-center gap-3 md:gap-4">
+        <button
+          type="button"
+          onClick={onOpenCv}
+          className={`${btnClasses} px-4 md:px-5 py-2 text-xs md:text-sm font-medium transition-colors`}
+        >
           <ScrambleText text="Download CV" variant="decrypt-mask" autoPlay />
         </button>
         <button
+          type="button"
           onClick={onMenuClick}
-          className={`bg-transparent border-none text-xl cursor-pointer p-2 flex items-center gap-2 text-white mix-blend-difference`}
+          aria-label="Open navigation menu"
+          className={`bg-transparent border-none text-xl cursor-pointer p-2 flex items-center gap-2 ${textColorClass}`}
         >
           <span className="text-xs font-normal tracking-widest">☰☰</span>
         </button>

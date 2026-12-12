@@ -60,8 +60,11 @@ export const useScramble = (text: string, speed: number = 30) => {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
       }
+      setIsHovering(false);
+      setActiveIndex(-1);
+      setDisplayText(text);
     };
-  }, []);
+  }, [text]);
 
   return { displayText, startScramble, stopScramble, isHovering, activeIndex };
 };

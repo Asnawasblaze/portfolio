@@ -7,3 +7,21 @@
   background-color: #ecebe7;
   font-family: var(--font-display);
 }
+
+/* Clean print rules for the CV modal */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-cv,
+  #printable-cv * {
+    visibility: visible;
+  }
+  #printable-cv {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+  }
+}
